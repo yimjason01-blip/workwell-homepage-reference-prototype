@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorkWell Benefits Homepage Prototype</title>
+  <meta name="description" content="WorkWell homepage prototype for employer and broker benefits buyers.">
+  <link rel="preconnect" href="https://cdn.prod.website-files.com">
+  <style>
+    :root {
+      --navy: #071b49;
+      --navy-2: #0b255f;
+      --blue: #2357ff;
+      --blue-2: #0d47e8;
+      --teal: #42d4b4;
+      --green: #77f0bf;
+      --mint: #e9fbf4;
+      --cream: #f7f4ed;
+      --paper: #ffffff;
+      --ink: #071736;
+      --muted: #5f6d82;
+      --line: rgba(7, 27, 73, 0.13);
+      --shadow: 0 24px 70px rgba(6, 22, 57, 0.18);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.45;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .page { overflow: hidden; }
+    .nav {
+      position: fixed;
+      z-index: 50;
+      left: 0;
+      right: 0;
+      top: 0;
+      padding: 18px 24px;
+      pointer-events: none;
+    }
+    .nav-inner {
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 13px 16px 13px 20px;
+      border-radius: 999px;
+      color: white;
+      background: rgba(4, 19, 52, 0.72);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 850;
+      letter-spacing: -0.035em;
+      font-size: 21px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), #2578ff 58%, #11318a);
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45);
+    }
+    .brand-mark:after {
+      content: "";
+      position: absolute;
+      inset: 10px 8px;
+      border-left: 4px solid white;
+      border-bottom: 4px solid white;
+      transform: rotate(-45deg);
+      border-radius: 2px;
+    }
+    .brand small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.62);
+      font-weight: 700;
+      margin-top: -4px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.82);
+    }
+    .nav-links a:hover { color: white; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: var(--blue); color: white; box-shadow: 0 16px 32px rgba(35, 87, 255, 0.28); }
+    .btn.primary:hover { background: var(--blue-2); }
+    .btn.light { background: white; color: var(--navy); }
+    .btn.ghost { border-color: rgba(255,255,255,0.28); color: rgba(255,255,255,0.86); background: rgba(255,255,255,0.05); }
+    .btn.dark-ghost { border-color: rgba(7,27,73,0.18); color: var(--navy); background: white; }
+
+    .hero {
+      min-height: 880px;
+      padding: 132px 24px 86px;
+      color: white;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(66,212,180,0.25), transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(35,87,255,0.32), transparent 34%),
+        linear-gradient(135deg, #06163d 0%, #071b49 48%, #0d2c70 100%);
+      position: relative;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(to bottom, black, rgba(0,0,0,0.22), transparent);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(420px, 0.98fr);
+      gap: 64px;
+      align-items: center;
+    }
+    .kicker {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 24px;
+      font-size: clamp(54px, 6.2vw, 86px);
+      line-height: 0.95;
+      letter-spacing: -0.072em;
+      font-weight: 920;
+    }
+    h1 em, h2 em {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: -0.05em;
+    }
+    .hero-lede {
+      max-width: 610px;
+      font-size: clamp(20px, 2vw, 25px);
+      line-height: 1.36;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 34px;
+    }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 34px; }
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 620px;
+    }
+    .proof-chip {
+      padding: 18px 17px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .proof-chip strong { display: block; color: white; font-size: 26px; letter-spacing: -0.04em; }
+    .proof-chip span { display: block; margin-top: 4px; color: rgba(255,255,255,0.68); font-size: 13px; }
+
+    .hero-stage {
+      position: relative;
+      min-height: 600px;
+    }
+    .photo-card {
+      position: absolute;
+      inset: 36px 0 0 46px;
+      border-radius: 42px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.18);
+      background: #0d2454;
+    }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-card:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4,19,52,0.1), rgba(4,19,52,0.45));
+    }
+    .phone {
+      position: absolute;
+      left: 0;
+      top: 104px;
+      width: 300px;
+      border-radius: 44px;
+      padding: 14px;
+      background: #0c1533;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 26px 70px rgba(0,0,0,0.34);
+      transform: rotate(-4deg);
+    }
+    .phone-screen {
+      min-height: 560px;
+      border-radius: 34px;
+      background: #f8fbff;
+      color: var(--ink);
+      overflow: hidden;
+      padding: 22px 18px;
+      position: relative;
+    }
+    .phone-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #61708a; margin-bottom: 24px; }
+    .phone-title { font-size: 25px; font-weight: 850; letter-spacing: -0.055em; margin-bottom: 18px; }
+    .care-card { padding: 18px; border-radius: 19px; background: white; box-shadow: 0 12px 28px rgba(12, 34, 78, 0.1); margin-bottom: 14px; border: 1px solid #e7eef8; }
+    .care-card small { display: block; color: #6b7890; font-weight: 750; margin-bottom: 7px; }
+    .care-card b { display: block; font-size: 18px; letter-spacing: -0.03em; }
+    .care-card .meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; color: #1f62ff; font-weight: 800; font-size: 12px; }
+    .ui-float {
+      position: absolute;
+      right: 24px;
+      padding: 18px 19px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.96);
+      color: var(--ink);
+      box-shadow: 0 20px 50px rgba(3,15,40,0.22);
+      width: 238px;
+      z-index: 4;
+    }
+    .ui-float.one { top: 120px; }
+    .ui-float.two { bottom: 46px; right: 54px; }
+    .ui-float strong { display: block; font-size: 18px; letter-spacing: -0.04em; margin-bottom: 4px; }
+    .ui-float span { color: var(--muted); font-size: 13px; }
+    .status-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--teal); display: inline-block; margin-right: 8px; }
+
+    .section { padding: 96px 24px; }
+    .section-inner { width: min(var(--max), 100%); margin: 0 auto; }
+    .intro { max-width: 820px; margin-bottom: 44px; }
+    .intro.center { margin-left: auto; margin-right: auto; text-align: center; }
+    h2 {
+      font-size: clamp(40px, 5vw, 74px);
+      line-height: 0.98;
+      letter-spacing: -0.065em;
+      margin-bottom: 20px;
+      font-weight: 910;
+    }
+    .section-lede { font-size: 20px; color: var(--muted); max-width: 780px; }
+    .section.dark { color: white; background: var(--navy); }
+    .section.dark .section-lede { color: rgba(255,255,255,0.72); }
+    .section.paper { background: var(--paper); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .problem-card, .white-card {
+      border-radius: var(--radius-xl);
+      background: white;
+      box-shadow: 0 18px 48px rgba(7, 27, 73, 0.09);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .problem-card { padding: 34px; }
+    .problem-card h3, .white-card h3 { font-size: 28px; letter-spacing: -0.045em; line-height: 1.08; margin-bottom: 12px; }
+    .problem-card p { color: var(--muted); font-size: 17px; }
+    .chart {
+      margin-top: 26px;
+      display: grid;
+      gap: 16px;
+    }
+    .bar-row { display: grid; grid-template-columns: 120px 1fr 58px; gap: 14px; align-items: center; font-size: 14px; color: #53657e; font-weight: 750; }
+    .bar-track { height: 18px; background: #eef3f9; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--teal)); }
+    .bar-fill.low { width: 38%; opacity: 0.42; }
+    .bar-fill.high { width: 86%; }
+    .graph-wrap { padding: 26px; background: #eef5ff; }
+    .graph-wrap img { width: 100%; height: auto; }
+
+    .equation {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items: stretch;
+      margin-top: 42px;
+    }
+    .eq-card {
+      min-height: 178px;
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .eq-card strong { display: block; font-size: 22px; letter-spacing: -0.05em; color: white; margin-bottom: 10px; }
+    .eq-card p { color: rgba(255,255,255,0.7); font-size: 14px; margin: 0; }
+    .eq-plus { display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 34px; font-weight: 400; }
+
+    .stakeholder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .stakeholder {
+      position: relative;
+      padding: 34px 30px;
+      border-radius: 30px;
+      background: #f8fbff;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .stakeholder:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+    }
+    .stakeholder h3 { font-size: 30px; letter-spacing: -0.05em; line-height: 1.04; margin-bottom: 14px; }
+    .stakeholder p { color: var(--muted); font-size: 16px; margin-bottom: 24px; }
+    .stakeholder ul, .proof-list { padding: 0; margin: 0; list-style: none; display: grid; gap: 12px; }
+    .stakeholder li, .proof-list li { display: flex; gap: 10px; color: #243552; font-weight: 650; font-size: 15px; }
+    .check { width: 20px; height: 20px; flex: 0 0 20px; border-radius: 50%; background: var(--teal); color: var(--navy); font-size: 13px; line-height: 20px; text-align: center; font-weight: 900; }
+
+    .services {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .service-menu { display: grid; gap: 14px; }
+    .service-item {
+      padding: 26px;
+      border-radius: 26px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .service-item.active { background: white; color: var(--ink); }
+    .service-item h3 { font-size: 29px; letter-spacing: -0.05em; margin-bottom: 9px; }
+    .service-item p { margin: 0; color: rgba(255,255,255,0.68); }
+    .service-item.active p { color: var(--muted); }
+    .service-visual {
+      position: relative;
+      min-height: 620px;
+      border-radius: 42px;
+      overflow: hidden;
+      background: #051235;
+      box-shadow: var(--shadow);
+    }
+    .service-visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; opacity: 0.88; }
+    .service-visual:after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(5,18,53,0.72)); }
+    .metric-panel {
+      position: absolute;
+      z-index: 4;
+      left: 30px;
+      right: 30px;
+      bottom: 30px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .metric {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.95);
+      color: var(--ink);
+    }
+    .metric strong { display: block; font-size: 24px; letter-spacing: -0.045em; }
+    .metric span { color: #647086; font-size: 12px; font-weight: 720; }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 22px;
+    }
+    .proof-card {
+      padding: 30px;
+      border-radius: 30px;
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 38px rgba(7, 27, 73, 0.08);
+    }
+    .proof-card .big { display: block; color: var(--blue); font-size: 58px; line-height: 0.9; letter-spacing: -0.07em; font-weight: 920; margin-bottom: 16px; }
+    .proof-card h3 { font-size: 25px; letter-spacing: -0.045em; margin-bottom: 10px; }
+    .proof-card p { color: var(--muted); margin: 0; }
+    .quote {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: #243552;
+      font-weight: 650;
+    }
+    .quote small { display: block; margin-top: 12px; color: var(--muted); font-weight: 760; }
+
+    .operating {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .dashboard {
+      padding: 18px;
+      border-radius: 30px;
+      background: #0d1f55;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    }
+    .dash-top { display: flex; gap: 7px; margin-bottom: 16px; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.35); }
+    .dash-body { background: #f7faff; color: var(--ink); border-radius: 22px; padding: 22px; }
+    .dash-row { display: grid; grid-template-columns: 1.2fr 0.8fr 0.8fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid #e5ecf8; font-size: 14px; }
+    .dash-row.head { color: #647086; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .dash-row:last-child { border-bottom: 0; }
+    .tag { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 10px; border-radius: 999px; background: #e9fbf4; color: #0c775c; font-weight: 850; font-size: 12px; width: fit-content; }
+
+    .faq-grid { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 40px; align-items: start; }
+    .faq-list { display: grid; gap: 12px; }
+    details {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px 22px;
+    }
+    summary { cursor: pointer; font-weight: 850; letter-spacing: -0.02em; }
+    details p { color: var(--muted); margin: 14px 0 0; }
+
+    .cta {
+      padding: 100px 24px;
+      background: linear-gradient(135deg, var(--navy), #0d2f83);
+      color: white;
+    }
+    .cta-card {
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      border-radius: 42px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 50px;
+      display: grid;
+      grid-template-columns: 1fr 430px;
+      gap: 40px;
+      align-items: center;
+    }
+    .cta h2 { margin-bottom: 18px; }
+    .cta p { color: rgba(255,255,255,0.72); font-size: 20px; max-width: 680px; }
+    .form-card {
+      background: white;
+      color: var(--ink);
+      border-radius: 28px;
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.22);
+    }
+    .field { border: 1px solid #dce5f4; border-radius: 15px; padding: 15px 16px; color: #708097; font-weight: 680; }
+    .form-card .btn { width: 100%; }
+
+    footer { padding: 50px 24px; background: #041234; color: rgba(255,255,255,0.66); }
+    .footer-inner { width: min(var(--max), 100%); margin: 0 auto; display: flex; justify-content: space-between; gap: 30px; align-items: center; }
+    footer .brand { color: white; }
+    .fine-print { max-width: 560px; font-size: 13px; }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-inner, .problem-grid, .services, .operating, .faq-grid, .cta-card { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .hero-stage { min-height: 620px; }
+      .photo-card { left: 50px; }
+      .equation { grid-template-columns: 1fr; }
+      .eq-plus { display: none; }
+      .stakeholder-grid, .proof-grid { grid-template-columns: 1fr; }
+      .metric-panel { grid-template-columns: repeat(2, 1fr); }
+      .cta-card { padding: 32px; }
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 12px; }
+      .nav-inner { border-radius: 22px; }
+      .nav-actions .ghost { display: none; }
+      .brand { font-size: 18px; }
+      .hero { padding-top: 120px; }
+      h1 { font-size: 58px; }
+      .hero-proof { grid-template-columns: 1fr; }
+      .hero-stage { min-height: 560px; }
+      .photo-card { inset: 20px 0 0 20px; }
+      .phone { width: 220px; top: 124px; }
+      .phone-screen { min-height: 430px; }
+      .ui-float { width: 210px; right: 6px; }
+      .ui-float.two { right: 14px; }
+      .section { padding: 72px 18px; }
+      .metric-panel { left: 16px; right: 16px; bottom: 16px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="WorkWell home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>WorkWell<small>by LASO</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#model">Model</a>
+        <a href="#services">Care</a>
+        <a href="#proof">Proof</a>
+        <a href="#brokers">Brokers</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn ghost" href="#members">For members</a>
+        <a class="btn primary" href="#demo">Book a demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="kicker">For employers, brokers, and teams left out by traditional benefits</div>
+        <h1>Real care for employees<br>your plan <em>misses.</em></h1>
+        <p class="hero-lede">WorkWell gives part-time, seasonal, hourly, and cost-sensitive employees fast access to everyday care, therapy, and prescription savings without adding a heavy insurance plan.</p>
+        <div class="hero-ctas">
+          <a class="btn primary" href="#demo">Book a demo</a>
+          <a class="btn ghost" href="#model">See the model</a>
+        </div>
+        <div class="hero-proof" aria-label="WorkWell proof points">
+          <div class="proof-chip"><strong>$0</strong><span>unlimited virtual visits</span></div>
+          <div class="proof-chip"><strong>&lt;1 min</strong><span>average wait to care</span></div>
+          <div class="proof-chip"><strong>83%</strong><span>encounters resolved</span></div>
+        </div>
+      </div>
+      <div class="hero-stage" aria-label="WorkWell product visual">
+        <div class="photo-card"><img src="https://cdn.prod.website-files.com/665fe0d959c02ef96e1845a0/69121ee6b4b3f85b96e7802b_Part-hero.avif" alt="Smiling employee representing the workforce WorkWell serves"></div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="phone-top"><span>9:41</span><span>WorkWell</span></div>
+            <div class="phone-title">What do you need today?</div>
+            <div class="care-card"><small>Connect</small><b>Talk to a doctor now</b><div class="meta"><span>Available 24/7</span><span>$0</span></div></div>
+            <div class="care-card"><small>Therapy</small><b>Book a 30 minute session</b><div class="meta"><span>Same day options</span><span>$0</span></div></div>
+            <div class="care-card"><small>Meds</small><b>Find the lowest local price</b><div class="meta"><span>At your pharmacy</span><span>Save</span></div></div>
+          </div>
+        </div>
+        <div class="ui-float one"><strong><span class="status-dot"></span>1 minute wait</strong><span>Care starts before a missed shift turns into an expensive claim.</span></div>
+        <div class="ui-float two"><strong>Employer ready</strong><span>Simple launch, member support, utilization reporting, and broker friendly materials.</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section paper" id="problem">
+    <div class="section-inner">
+      <div class="intro">
+        <div class="kicker">The benefits gap</div>
+        <h2>The problem is not that employees do not want care. It is that the care they can actually use is missing.</h2>
+        <p class="section-lede">Traditional plans are too expensive for many teams. MEC plans are too thin. Point solutions are too scattered. WorkWell sits in the gap with a usable front door to everyday healthcare.</p>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <h3>Most teams have a coverage problem hiding inside the workforce.</h3>
+          <p>Part-time, hourly, seasonal, and opt-out employees still get sick, need therapy, and fill prescriptions. The business problem is that they often have no practical path to care.</p>
+          <div class="chart" aria-label="Coverage gap chart">
+            <div class="bar-row"><span>Real access</span><div class="bar-track"><div class="bar-fill low"></div></div><strong>low</strong></div>
+            <div class="bar-row"><span>Care need</span><div class="bar-track"><div class="bar-fill high"></div></div><strong>high</strong></div>
+          </div>
+        </div>
+        <div class="problem-card graph-wrap">
+          <img src="https://cdn.prod.website-files.com/665fe0d959c02ef96e1845a0/69163fd5b219cf14aec403c0_partners-graph.svg" alt="LASO source graph showing eligible and ineligible employee coverage gap">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="model">
+    <div class="section-inner">
+      <div class="intro center">
+        <div class="kicker">The WorkWell model</div>
+        <h2>WorkWell is the practical care layer between nothing and major medical.</h2>
+        <p class="section-lede">Not a replacement for insurance. Not another wellness perk. A low-burden benefit employees can use this week.</p>
+      </div>
+      <div class="equation" aria-label="WorkWell equation">
+        <div class="eq-card"><strong>Connect</strong><p>Primary, acute, urgent, and preventive care from the first screen.</p></div>
+        <div class="eq-plus">+</div>
+        <div class="eq-card"><strong>Therapy</strong><p>Scheduled 30 minute counseling sessions by phone or video.</p></div>
+        <div class="eq-plus">+</div>
+        <div class="eq-card"><strong>Meds</strong><p>Prescription savings at local pharmacies without mail-order friction.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper" id="members">
+    <div class="section-inner">
+      <div class="intro center">
+        <div class="kicker">Three stakeholders, one clean answer</div>
+        <h2>Employees get care. Employers get a low-burden benefit. Brokers get a product line that solves a visible gap.</h2>
+      </div>
+      <div class="stakeholder-grid">
+        <article class="stakeholder">
+          <h3>For employees</h3>
+          <p>A simple app that helps them solve the real moments: a sick kid, a prescription price, anxiety, a rash, a refill, a same-day therapy need.</p>
+          <ul>
+            <li><span class="check">✓</span><span>$0 virtual visits</span></li>
+            <li><span class="check">✓</span><span>24/7 doctor access</span></li>
+            <li><span class="check">✓</span><span>Local pharmacy savings</span></li>
+          </ul>
+        </article>
+        <article class="stakeholder">
+          <h3>For employers</h3>
+          <p>A benefit that serves employees traditional coverage misses without turning HR into a care navigation desk.</p>
+          <ul>
+            <li><span class="check">✓</span><span>Fast launch path</span></li>
+            <li><span class="check">✓</span><span>Simple member support</span></li>
+            <li><span class="check">✓</span><span>Utilization visibility</span></li>
+          </ul>
+        </article>
+        <article class="stakeholder">
+          <h3>For brokers</h3>
+          <p>A credible answer for groups where major medical is not feasible, not enough, or not enough for everyone.</p>
+          <ul>
+            <li><span class="check">✓</span><span>Clear client story</span></li>
+            <li><span class="check">✓</span><span>Partner-ready collateral</span></li>
+            <li><span class="check">✓</span><span>New benefit lane</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="services">
+    <div class="section-inner services">
+      <div>
+        <div class="kicker">The care stack</div>
+        <h2>Everyday healthcare, packaged as one usable benefit.</h2>
+        <p class="section-lede">The homepage should make the product feel operationally real. The service cards below should connect directly to proof, not float as feature copy.</p>
+        <div class="service-menu">
+          <article class="service-item active"><h3>Connect</h3><p>Your team’s first stop for everyday care: primary care, acute care, urgent care, and preventive services.</p></article>
+          <article class="service-item"><h3>Therapy</h3><p>Scheduled counseling sessions that employees can book quickly by phone or video.</p></article>
+          <article class="service-item"><h3>Meds</h3><p>Prescription savings at local pharmacies, with transparent prices before pickup.</p></article>
+        </div>
+      </div>
+      <div class="service-visual">
+        <img src="https://cdn.prod.website-files.com/665fe0d959c02ef96e1845a0/68f8230765d8a0f12d0333df_Ind_Connect-Stock.webp" alt="Member using WorkWell Connect at home">
+        <div class="metric-panel">
+          <div class="metric"><strong>$0</strong><span>virtual visits</span></div>
+          <div class="metric"><strong>24/7</strong><span>availability</span></div>
+          <div class="metric"><strong>&lt;1</strong><span>minute wait</span></div>
+          <div class="metric"><strong>83%</strong><span>resolved</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper" id="proof">
+    <div class="section-inner">
+      <div class="intro">
+        <div class="kicker">Proof that belongs above the fold of the buyer story</div>
+        <h2>Use the strongest numbers as architecture, not decoration.</h2>
+        <p class="section-lede">The current business page has good proof. This version makes each number explain why the product is sellable to employers and brokers.</p>
+      </div>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <span class="big">28%</span>
+          <h3>First-year uptake in a restaurant group</h3>
+          <p>Uptake is the conversion proof. It shows employees understood the value and used it.</p>
+          <div class="quote">“There was clearly an appetite for WorkWell with our employees.”<small>Jennifer S., HR Director, 400 member restaurant group</small></div>
+        </article>
+        <article class="proof-card">
+          <span class="big">68.8%</span>
+          <h3>Average savings per member on prescriptions</h3>
+          <p>Meds proof is concrete because buyers can understand the before and after immediately.</p>
+          <div class="quote">Example source prices include Omeprazole, Levothyroxine, and Atorvastatin from the LASO member page.</div>
+        </article>
+        <article class="proof-card">
+          <span class="big">83%</span>
+          <h3>Encounters resolved through Connect</h3>
+          <p>Resolution proof turns the virtual care claim into an operational promise: fewer unresolved care moments.</p>
+          <div class="quote">Pair this with wait-time and 24/7 availability for the top employer proof stack.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="brokers">
+    <div class="section-inner operating">
+      <div>
+        <div class="kicker">Partner operating layer</div>
+        <h2>Brokers need more than a product. They need a clean way to sell and support it.</h2>
+        <p class="section-lede">This is the section the current page is missing. It tells the broker that WorkWell is not just member-facing care. It is a partner-ready benefit with launch, reporting, and client-facing proof.</p>
+        <ul class="proof-list">
+          <li><span class="check">✓</span><span>Employer-ready launch story for teams with part-time, seasonal, and opt-out populations.</span></li>
+          <li><span class="check">✓</span><span>Broker-friendly reporting with uptake, utilization, service mix, and member support trends.</span></li>
+          <li><span class="check">✓</span><span>Clear positioning next to MEC, major medical, EAP, and standalone telehealth.</span></li>
+        </ul>
+      </div>
+      <div class="dashboard" aria-label="Partner reporting mockup">
+        <div class="dash-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="dash-body">
+          <div class="dash-row head"><span>Client</span><span>Signal</span><span>Status</span></div>
+          <div class="dash-row"><strong>Restaurant group</strong><span>28% uptake</span><span class="tag">growing</span></div>
+          <div class="dash-row"><strong>Retail workforce</strong><span>Connect first</span><span class="tag">active</span></div>
+          <div class="dash-row"><strong>Seasonal team</strong><span>Meds savings</span><span class="tag">launch</span></div>
+          <div class="dash-row"><strong>Broker book</strong><span>Gap groups</span><span class="tag">ready</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section paper" id="faq">
+    <div class="section-inner faq-grid">
+      <div>
+        <div class="kicker">Objections to answer early</div>
+        <h2>FAQ should do conversion work.</h2>
+      </div>
+      <div class="faq-list">
+        <details open><summary>Is WorkWell health insurance?</summary><p>No. WorkWell is a practical care access benefit. It can sit next to major medical, MEC, or a workforce segment that has no usable plan.</p></details>
+        <details><summary>Who is this built for?</summary><p>Employers and brokers serving part-time, hourly, seasonal, opt-out, and cost-sensitive populations who still need everyday healthcare.</p></details>
+        <details><summary>How does a broker position this?</summary><p>As a usable care layer for groups where traditional coverage leaves gaps. It gives brokers a concrete answer instead of another thin discount program.</p></details>
+        <details><summary>What should the buyer see first?</summary><p>Usability, proof, and low operational burden. The site should show the app, the numbers, the member journey, and the employer launch path in that order.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="demo">
+    <div class="cta-card">
+      <div>
+        <div class="kicker">Next step</div>
+        <h2>Give buyers a page that makes the category obvious in one pass.</h2>
+        <p>This prototype is aimed at the WorkWell employer and broker homepage. It keeps LASO’s navy, cobalt, teal, product mockup, and human photography DNA, but tightens the story around the benefits gap.</p>
+      </div>
+      <div class="form-card" aria-label="Demo form mockup">
+        <div class="field">Full name</div>
+        <div class="field">Work email</div>
+        <div class="field">I am an employer or broker</div>
+        <a class="btn primary" href="mailto:hello@lasohealth.com">Book a demo</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>WorkWell<small>by LASO</small></span></div>
+      <p class="fine-print">Prototype direction for review. Source claims are taken from the current LASO homepage, business page, and member page. Replace placeholder operating examples with approved client data before publishing.</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
